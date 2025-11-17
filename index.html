@@ -1,169 +1,238 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Voices Podcast — Local Stories, Global Impact</title>
-  <meta name="description" content="Intimate conversations with entrepreneurs, dreamers, and changemakers building our community from the ground up." />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-</head>
-<body>
-  <nav class="nav">
-    <div class="logo">VOICES</div>
-    <div class="nav-links">
-      <a class="nav-link" href="#episodes">Episodes</a>
-      <a class="nav-link" href="#host">About</a>
-      <a class="nav-link" href="#contact">Contact</a>
-      <button class="subscribe-btn">Subscribe</button>
-    </div>
-  </nav>
-
-  <main>
-    <section class="hero" id="top">
-      <div class="hero-content">
-        <div class="hero-text">
-          <div class="eyebrow">Local Stories, Global Impact</div>
-          <h1 class="hero-title">
-            Real People.<br />
-            Real <span class="accent">Stories.</span>
-          </h1>
-          <p class="hero-subtitle">
-            Intimate conversations with the entrepreneurs, dreamers, and changemakers building our community from the ground up.
-          </p>
-          <div class="hero-cta">
-            <button class="play-btn" aria-label="Play latest episode" data-playing="false"></button>
-            <div class="listen-text">
-              <strong>Latest Episode</strong>
-              From Food Truck to Empire
+<!doctype html>
+<html lang="es-MX">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Voces Podcast — Historias Locales, Impacto Global</title>
+        <meta
+            name="description"
+            content="Conversaciones íntimas con emprendedores, soñadores y agentes de cambio construyendo nuestra comunidad desde cero."
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+            integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        />
+        <link rel="stylesheet" href="assets/css/style.css" />
+    </head>
+    <body>
+        <nav class="nav">
+            <div class="logo">VOCES</div>
+            <div class="nav-links">
+                <a class="nav-link" href="#episodes">Episodios</a>
+                <a class="nav-link" href="#host">Acerca</a>
+                <a class="nav-link" href="#contact">Contacto</a>
+                <button class="subscribe-btn">Suscríbete</button>
             </div>
-          </div>
-        </div>
-        <div class="hero-image">
-          <div class="mic-visual">
-            <div class="mic-icon"></div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </nav>
 
-    <section class="stats" aria-label="Podcast stats">
-      <div class="stats-grid">
-        <div class="stat">
-          <div class="stat-icon" data-icon="users"></div>
-          <div class="stat-number">100K+</div>
-          <div class="stat-label">Monthly Listeners</div>
-        </div>
-        <div class="stat">
-          <div class="stat-icon" data-icon="mic2"></div>
-          <div class="stat-number">47</div>
-          <div class="stat-label">Episodes</div>
-        </div>
-        <div class="stat">
-          <div class="stat-icon" data-icon="trendingUp"></div>
-          <div class="stat-number">4.9 <i class="fa-solid fa-star" aria-hidden="true"></i></div>
-          <div class="stat-label">Average Rating</div>
-        </div>
-        <div class="stat">
-          <div class="stat-icon" data-icon="calendar"></div>
-          <div class="stat-number">Weekly</div>
-          <div class="stat-label">New Episodes</div>
-        </div>
-      </div>
-    </section>
+        <main>
+            <section class="hero" id="top">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <div class="eyebrow">
+                            Historias Locales, Impacto Global
+                        </div>
+                        <h1 class="hero-title">
+                            Gente Real.<br />
+                            <span class="accent">Historias</span> Reales.
+                        </h1>
+                        <p class="hero-subtitle">
+                            Conversaciones íntimas con los emprendedores,
+                            soñadores y agentes de cambio construyendo nuestra
+                            comunidad desde cero.
+                        </p>
+                        <div class="hero-cta">
+                            <button
+                                class="play-btn"
+                                aria-label="Reproducir último episodio"
+                                data-playing="false"
+                            ></button>
+                            <div class="listen-text">
+                                <strong>Último Episodio</strong>
+                                De Taco Truck a Imperio
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="mic-visual">
+                            <div class="mic-icon"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    <section class="episodes" id="episodes">
-      <div class="section-header">
-        <h2 class="section-title">Featured Episodes</h2>
-        <p class="section-subtitle">Deep dives into the journeys that shaped our community</p>
-      </div>
-      <div class="episodes-grid"></div>
-    </section>
+            <section class="stats" aria-label="Estadísticas del podcast">
+                <div class="stats-grid">
+                    <div class="stat">
+                        <div class="stat-icon" data-icon="users"></div>
+                        <div class="stat-number">100K+</div>
+                        <div class="stat-label">Oyentes Mensuales</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon" data-icon="mic2"></div>
+                        <div class="stat-number">47</div>
+                        <div class="stat-label">Episodios</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon" data-icon="trendingUp"></div>
+                        <div class="stat-number">
+                            4.9
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                        </div>
+                        <div class="stat-label">Calificación Promedio</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon" data-icon="calendar"></div>
+                        <div class="stat-number">Semanales</div>
+                        <div class="stat-label">Episodios Nuevos</div>
+                    </div>
+                </div>
+            </section>
 
-    <section class="host-section" id="host">
-      <div class="host-container">
-        <div class="host-image-wrapper">
-          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=800&h=1000&fit=crop" alt="Podcast Host" class="host-image" loading="lazy" />
-          <div class="host-badge">
-            <div class="host-badge-number">3+</div>
-            <div class="host-badge-text">Years</div>
-          </div>
-        </div>
-        <div class="host-content">
-          <div class="host-eyebrow">Your Host</div>
-          <h2 class="host-title">Meet Alex Rivera</h2>
-          <p class="host-bio">
-            For the past three years, I've been sitting down with the most fascinating people in our community — the dreamers, the builders, the risk-takers who decided to bet on themselves.
-          </p>
-          <p class="host-bio">
-            What started as a casual conversation in a coffee shop has become a weekly ritual that's reached over 100,000 listeners. Every episode is a reminder that behind every business is a human story worth telling.
-          </p>
-          <p class="host-bio">
-            My mission? To shine a light on the local entrepreneurs who are quietly changing our world, one bold decision at a time.
-          </p>
-          <div class="host-signature">Alex Rivera</div>
-          <div class="host-role">Host &amp; Creator, Voices</div>
-        </div>
-      </div>
-    </section>
+            <section class="episodes" id="episodes">
+                <div class="section-header">
+                    <h2 class="section-title">Episodios Destacados</h2>
+                    <p class="section-subtitle">
+                        Inmersión profunda en los viajes que formaron nuestra
+                        comunidad
+                    </p>
+                </div>
+                <div class="episodes-grid"></div>
+            </section>
 
-    <section class="testimonials" aria-label="Listener testimonials">
-      <div class="section-header">
-        <h2 class="section-title">What Listeners Say</h2>
-        <p class="section-subtitle">Join thousands who tune in every week</p>
-      </div>
-      <div class="testimonials-grid"></div>
-    </section>
+            <section class="host-section" id="host">
+                <div class="host-container">
+                    <div class="host-image-wrapper">
+                        <img
+                            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=800&h=1000&fit=crop"
+                            alt="Podcast Host"
+                            class="host-image"
+                            loading="lazy"
+                        />
+                        <div class="host-badge">
+                            <div class="host-badge-number">3+</div>
+                            <div class="host-badge-text">Años</div>
+                        </div>
+                    </div>
+                    <div class="host-content">
+                        <div class="host-eyebrow">Tu Anfitrión</div>
+                        <h2 class="host-title">Conoce a Alex Rivera</h2>
+                        <p class="host-bio">
+                            Durante los últimos tres años, me he sentado con las
+                            personas más fascinantes de nuestra comunidad — los
+                            soñadores, los constructores, los arriesgados que
+                            decidieron apostar por sí mismos.
+                        </p>
+                        <p class="host-bio">
+                            Lo que comenzó como una conversación casual en una
+                            cafetería se ha convertido en un ritual semanal que
+                            ha alcanzado más de 100,000 oyentes. Cada episodio
+                            es un recordatorio de que detrás de cada negocio hay
+                            una historia humana que vale la pena contar.
+                        </p>
+                        <p class="host-bio">
+                            ¿Mi misión? Iluminar a los emprendedores locales que
+                            están cambiando silenciosamente nuestro mundo, una
+                            decisión audaz a la vez.
+                        </p>
+                        <div class="host-signature">Alex Rivera</div>
+                        <div class="host-role">
+                            Anfitrión &amp; Creador, Voces
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    <section class="platforms" aria-label="Listening platforms">
-      <h2 class="platforms-title">Listen Anywhere</h2>
-      <div class="platforms-grid"></div>
-    </section>
+            <section class="testimonials" aria-label="Testimonios de oyentes">
+                <div class="section-header">
+                    <h2 class="section-title">Lo Que Dicen los Oyentes</h2>
+                    <p class="section-subtitle">
+                        Únete a miles que escuchan cada semana
+                    </p>
+                </div>
+                <div class="testimonials-grid"></div>
+            </section>
 
-    <section class="newsletter" id="contact">
-      <div class="newsletter-container">
-        <div class="newsletter-icon" data-icon="download"></div>
-        <h2 class="newsletter-title">Never Miss an Episode</h2>
-        <p class="newsletter-text">
-          Get weekly insights, behind-the-scenes stories, and exclusive content delivered to your inbox
-        </p>
-        <div class="newsletter-benefits">
-          <div class="benefit">
-            <div class="benefit-icon" aria-hidden="true"><i class="fa-regular fa-calendar-days"></i></div>
-            <div class="benefit-text">Weekly Episodes</div>
-          </div>
-          <div class="benefit">
-            <div class="benefit-icon" aria-hidden="true"><i class="fa-solid fa-people-group"></i></div>
-            <div class="benefit-text">Exclusive Interviews</div>
-          </div>
-          <div class="benefit">
-            <div class="benefit-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></div>
-            <div class="benefit-text">Business Tips</div>
-          </div>
-        </div>
-        <form class="newsletter-form" action="#" method="post">
-          <label class="sr-only" for="email">Email address</label>
-          <input id="email" name="email" type="email" placeholder="Enter your email address" class="newsletter-input" required />
-          <button type="submit" class="newsletter-submit">Subscribe Free</button>
-        </form>
-        <p class="newsletter-note">Join 50,000+ subscribers. Unsubscribe anytime.</p>
-      </div>
-    </section>
-  </main>
+            <section class="platforms" aria-label="Plataformas de escucha">
+                <h2 class="platforms-title">Escucha en Cualquier Lugar</h2>
+                <div class="platforms-grid"></div>
+            </section>
 
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-logo">VOICES</div>
-      <div class="footer-links">
-        <a href="#" class="footer-link">Spotify</a>
-        <a href="#" class="footer-link">Apple Podcasts</a>
-        <a href="#" class="footer-link">YouTube</a>
-        <a href="#" class="footer-link">Instagram</a>
-      </div>
-    </div>
-  </footer>
+            <section class="newsletter" id="contact">
+                <div class="newsletter-container">
+                    <div class="newsletter-icon" data-icon="download"></div>
+                    <h2 class="newsletter-title">
+                        No Te Pierdas Ningún Episodio
+                    </h2>
+                    <p class="newsletter-text">
+                        Recibe análisis semanales, historias detrás de cámaras y
+                        contenido exclusivo directo a tu bandeja de entrada
+                    </p>
+                    <div class="newsletter-benefits">
+                        <div class="benefit">
+                            <div class="benefit-icon" aria-hidden="true">
+                                <i class="fa-regular fa-calendar-days"></i>
+                            </div>
+                            <div class="benefit-text">Episodios Semanales</div>
+                        </div>
+                        <div class="benefit">
+                            <div class="benefit-icon" aria-hidden="true">
+                                <i class="fa-solid fa-people-group"></i>
+                            </div>
+                            <div class="benefit-text">
+                                Entrevistas Exclusivas
+                            </div>
+                        </div>
+                        <div class="benefit">
+                            <div class="benefit-icon" aria-hidden="true">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <div class="benefit-text">Consejos de Negocio</div>
+                        </div>
+                    </div>
+                    <form class="newsletter-form" action="#" method="post">
+                        <label class="sr-only" for="email"
+                            >Correo electrónico</label
+                        >
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            placeholder="Ingresa tu correo electrónico"
+                            class="newsletter-input"
+                            required
+                        />
+                        <button type="submit" class="newsletter-submit">
+                            Suscríbete Gratis
+                        </button>
+                    </form>
+                    <p class="newsletter-note">
+                        Únete a más de 50,000 suscriptores. Cancela cuando
+                        quieras.
+                    </p>
+                </div>
+            </section>
+        </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/motion@10.16.4/dist/motion.min.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
-</body>
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">VOCES</div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Spotify</a>
+                    <a href="#" class="footer-link">Apple Podcasts</a>
+                    <a href="#" class="footer-link">YouTube</a>
+                    <a href="#" class="footer-link">Instagram</a>
+                </div>
+            </div>
+        </footer>
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/motion@10.16.4/dist/motion.min.js"
+            defer
+        ></script>
+        <script src="assets/js/main.js" defer></script>
+    </body>
 </html>
