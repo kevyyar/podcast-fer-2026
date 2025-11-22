@@ -1,4 +1,4 @@
-const episodes = [
+const fallbackEpisodes = [
   {
     number: "47",
     title: "De Taco Truck a Imperio",
@@ -28,6 +28,8 @@ const episodes = [
       "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&h=800&fit=crop",
   },
 ];
+
+let episodes = [...fallbackEpisodes];
 
 const testimonials = [
   {
@@ -69,7 +71,87 @@ const iconClasses = {
   download: "fa-solid fa-download",
 };
 
-document.addEventListener("DOMContentLoaded", () => {
+async function loadPodcastsFromCMS() {
+  try {
+    const API_BASE_URL = window.location.origin + '/api';
+    const response = await fetch(`${API_BASE_URL}/podcasts?limit=10&sort=-createdAt`);
+    
+    if (!response.ok) {
+      console.warn('Could not fetch podcasts from CMS, using fallback data');
+      return fallbackEpisodes;
+    }
+    
+    const data = await response.json();
+    const podcasts = data.docs || [];
+    
+    if (podcasts.length === 0) {
+      return fallbackEpisodes;
+    }
+    
+    return podcasts.map((podcast, index) => ({
+      number: String(podcasts.length - index),
+      title: podcast.title,
+      guest: podcast.guest || 'Guest',
+      description: podcast.description,
+      duration: podcast.duration || '45 min',
+      image: getImageUrl(podcast.image),
+      links: podcast.links || {}
+    }));
+  } catch (error) {
+    console.warn('Error loading podcasts from CMS:', error);
+    return fallbackEpisodes;
+  }
+}
+
+function getImageUrl(imageData) {
+  if (!imageData) {
+    return 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=800&fit=crop';
+  }
+  
+  if (typeof imageData === 'string') {
+    return imageData.startsWith('http') ? imageData : `${window.location.origin}/${imageData}`;
+  }
+  
+  if (imageData.sizes && imageData.sizes.card) {
+    return `${window.location.origin}${imageData.sizes.card.url}`;
+  }
+  
+  if (imageData.url) {
+    return `${window.location.origin}${imageData.url}`;
+  }
+  
+  return 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=800&fit=crop';
+}
+
+function renderEpisodes(episodesList) {
+  const episodesGrid = document.querySelector(".episodes-grid");
+  if (episodesGrid) {
+    episodesGrid.innerHTML = episodesList
+      .map(
+        (episode) => `
+      <article class="episode-card">
+        <div class="episode-image-wrapper">
+          <div class="episode-number">#${episode.number}</div>
+          <img src="${episode.image}" alt="${episode.title}" class="episode-image" loading="lazy" />
+        </div>
+        <div class="episode-content">
+          <div class="episode-guest">${episode.guest}</div>
+          <h3 class="episode-title">${episode.title}</h3>
+          <p class="episode-description">${episode.description}</p>
+          <div class="episode-meta">
+            <div class="play-episode" aria-label="Reproducir ${episode.title}"><i class="${iconClasses.playSmall}"></i> Reproducir Episodio</div>
+            <span>${episode.duration}</span>
+          </div>
+        </div>
+      </article>
+    `,
+      )
+      .join("");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  episodes = await loadPodcastsFromCMS();
   const nav = document.querySelector(".nav");
   const playBtn = document.querySelector(".play-btn");
   const micIcon = document.querySelector(".mic-icon");
@@ -101,30 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  const episodesGrid = document.querySelector(".episodes-grid");
-  if (episodesGrid) {
-    episodesGrid.innerHTML = episodes
-      .map(
-        (episode) => `
-      <article class="episode-card">
-        <div class="episode-image-wrapper">
-          <div class="episode-number">#${episode.number}</div>
-          <img src="${episode.image}" alt="${episode.title}" class="episode-image" loading="lazy" />
-        </div>
-        <div class="episode-content">
-          <div class="episode-guest">${episode.guest}</div>
-          <h3 class="episode-title">${episode.title}</h3>
-          <p class="episode-description">${episode.description}</p>
-          <div class="episode-meta">
-            <div class="play-episode" aria-label="Reproducir ${episode.title}"><i class="${iconClasses.playSmall}"></i> Reproducir Episodio</div>
-            <span>${episode.duration}</span>
-          </div>
-        </div>
-      </article>
-    `,
-      )
-      .join("");
-  }
+  renderEpisodes(episodes);
 
   const testimonialsGrid = document.querySelector(".testimonials-grid");
   if (testimonialsGrid) {
